@@ -354,7 +354,7 @@ void HalfSpace<dim>::augmentFrictionHessian(const Mesh<dim>& mesh,
             H_vI = (VProj * (-multiplier_vI / VProjMag2 / VProjMag)) * VProj.transpose();
             H_vI += (Eigen::Matrix<double, dim, dim>::Identity() - normal * normal.transpose()) * (multiplier_vI / VProjMag);
 
-            IglUtils::makePD(H_vI);
+            IglUtils::template makePD<double, dim>(H_vI);
         }
         else {
             H_vI = (Eigen::Matrix<double, dim, dim>::Identity() - normal * normal.transpose()) * (multiplier_vI / eps);

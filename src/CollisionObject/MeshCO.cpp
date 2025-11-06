@@ -435,7 +435,7 @@ void MeshCO<dim>::augmentIPHessian(const Mesh<dim>& mesh,
                     compute_H_b(d, dHat, H_b);
 
                     IPHessian[cI] = ((coef * H_b) * g) * g.transpose() + (coef * g_b) * H;
-                    IglUtils::makePD(IPHessian[cI]);
+                    IglUtils::template makePD<double, 4 * dim>(IPHessian[cI]);
 
                     rowIStart[cI][0] = mesh.isProjectDBCVertex(MMCVIDI[0], projectDBC) ? -1 : (MMCVIDI[0] * dim);
                     rowIStart[cI][1] = mesh.isProjectDBCVertex(MMCVIDI[1], projectDBC) ? -1 : (MMCVIDI[1] * dim);
@@ -461,7 +461,7 @@ void MeshCO<dim>::augmentIPHessian(const Mesh<dim>& mesh,
 
                             double coef_dup = coef * -MMCVIDI[3];
                             Eigen::Matrix<double, dim * 2, dim* 2> HessianBlock = ((coef_dup * H_b) * g) * g.transpose() + (coef_dup * g_b) * H;
-                            IglUtils::makePD(HessianBlock);
+                            IglUtils::template makePD<double, dim * 2>(HessianBlock);
                             IPHessian[cI].template block<dim, dim>(0, 0) = HessianBlock.template block<dim, dim>(0, 0);
                         }
                         else if (MMCVIDI[3] < 0) {
@@ -479,7 +479,7 @@ void MeshCO<dim>::augmentIPHessian(const Mesh<dim>& mesh,
 
                             double coef_dup = coef * -MMCVIDI[3];
                             Eigen::Matrix<double, dim * 3, dim* 3> HessianBlock = ((coef_dup * H_b) * g) * g.transpose() + (coef_dup * g_b) * H;
-                            IglUtils::makePD(HessianBlock);
+                            IglUtils::template makePD<double, dim * 3>(HessianBlock);
                             IPHessian[cI].template block<dim, dim>(0, 0) = HessianBlock.template block<dim, dim>(0, 0);
                         }
                         else {
@@ -496,7 +496,7 @@ void MeshCO<dim>::augmentIPHessian(const Mesh<dim>& mesh,
                             compute_H_b(d, dHat, H_b);
 
                             IPHessian[cI] = ((coef * H_b) * g) * g.transpose() + (coef * g_b) * H;
-                            IglUtils::makePD(IPHessian[cI]);
+                            IglUtils::template makePD<double, dim * 4>(IPHessian[cI]);
                         }
                         rowIStart[cI][0] = mesh.isProjectDBCVertex(v0I, projectDBC) ? -1 : (v0I * dim);
                         rowIStart[cI][1] = -1;
@@ -518,7 +518,7 @@ void MeshCO<dim>::augmentIPHessian(const Mesh<dim>& mesh,
                             compute_H_b(d, dHat, H_b);
 
                             IPHessian[cI] = ((coef * H_b) * g) * g.transpose() + (coef * g_b) * H;
-                            IglUtils::makePD(IPHessian[cI]);
+                            IglUtils::template makePD<double, dim * 4>(IPHessian[cI]);
 
                             rowIStart[cI][0] = -1;
                             rowIStart[cI][1] = mesh.isProjectDBCVertex(-MMCVIDI[0] - 1, projectDBC) ? -1 : ((-MMCVIDI[0] - 1) * dim);
@@ -540,7 +540,7 @@ void MeshCO<dim>::augmentIPHessian(const Mesh<dim>& mesh,
 
                             double coef_dup = coef * -MMCVIDI[3];
                             Eigen::Matrix<double, dim * 3, dim* 3> HessianBlock = ((coef_dup * H_b) * g) * g.transpose() + (coef_dup * g_b) * H;
-                            IglUtils::makePD(HessianBlock);
+                            IglUtils::template makePD<double, dim * 3>(HessianBlock);
                             IPHessian[cI].template block<dim * 2, dim * 2>(dim, dim) = HessianBlock.template block<dim * 2, dim * 2>(dim, dim);
 
                             rowIStart[cI][0] = -1;
@@ -2485,7 +2485,7 @@ void MeshCO<dim>::augmentParaEEHessian(const Mesh<dim>& mesh,
                 kappa_gradb_gradeT = ((coef * g_b) * grad_d) * e_g.transpose();
 
                 PEEHessian[cI] = kappa_gradb_gradeT + kappa_gradb_gradeT.transpose() + (coef * b) * e_H + ((coef * e * H_b) * grad_d) * grad_d.transpose() + (coef * e * g_b) * H_d;
-                IglUtils::makePD(PEEHessian[cI]);
+                IglUtils::template makePD<double, dim * 4>(PEEHessian[cI]);
             }
 #ifdef USE_TBB
         );

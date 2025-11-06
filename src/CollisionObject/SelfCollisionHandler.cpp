@@ -444,7 +444,7 @@ void SelfCollisionHandler<dim>::augmentIPHessian(const Mesh<dim>& mesh,
                     compute_H_b(d, dHat, H_b);
 
                     IPHessian[cI] = ((coef * H_b) * g) * g.transpose() + (coef * g_b) * H;
-                    IglUtils::makePD(IPHessian[cI]);
+                    IglUtils::template makePD<double, dim * 4>(IPHessian[cI]);
 
                     rowIStart[cI][0] = mesh.isProjectDBCVertex(MMCVIDI[0], projectDBC) ? -1 : (MMCVIDI[0] * dim);
                     rowIStart[cI][1] = mesh.isProjectDBCVertex(MMCVIDI[1], projectDBC) ? -1 : (MMCVIDI[1] * dim);
@@ -471,7 +471,7 @@ void SelfCollisionHandler<dim>::augmentIPHessian(const Mesh<dim>& mesh,
 
                         double coef_dup = coef * -MMCVIDI[3];
                         Eigen::Matrix<double, dim * 2, dim* 2> HessianBlock = ((coef_dup * H_b) * g) * g.transpose() + (coef_dup * g_b) * H;
-                        IglUtils::makePD(HessianBlock);
+                        IglUtils::template makePD<double, dim * 2>(HessianBlock);
                         IPHessian[cI].template block<dim * 2, dim * 2>(0, 0) = HessianBlock;
 
                         rowIStart[cI][0] = mesh.isProjectDBCVertex(v0I, projectDBC) ? -1 : (v0I * dim);
@@ -494,7 +494,7 @@ void SelfCollisionHandler<dim>::augmentIPHessian(const Mesh<dim>& mesh,
 
                         double coef_dup = coef * -MMCVIDI[3];
                         Eigen::Matrix<double, dim * 3, dim* 3> HessianBlock = ((coef_dup * H_b) * g) * g.transpose() + (coef_dup * g_b) * H;
-                        IglUtils::makePD(HessianBlock);
+                        IglUtils::template makePD<double, dim * 3>(HessianBlock);
                         IPHessian[cI].block(0, 0, dim * 3, dim * 3) = HessianBlock;
 
                         rowIStart[cI][0] = mesh.isProjectDBCVertex(v0I, projectDBC) ? -1 : (v0I * dim);
@@ -516,7 +516,7 @@ void SelfCollisionHandler<dim>::augmentIPHessian(const Mesh<dim>& mesh,
                         compute_H_b(d, dHat, H_b);
 
                         IPHessian[cI] = ((coef * H_b) * g) * g.transpose() + (coef * g_b) * H;
-                        IglUtils::makePD(IPHessian[cI]);
+                        IglUtils::template makePD<double, dim * 4>(IPHessian[cI]);
 
                         rowIStart[cI][0] = mesh.isProjectDBCVertex(v0I, projectDBC) ? -1 : (v0I * dim);
                         rowIStart[cI][1] = mesh.isProjectDBCVertex(MMCVIDI[1], projectDBC) ? -1 : (MMCVIDI[1] * dim);
@@ -2784,7 +2784,7 @@ void SelfCollisionHandler<dim>::augmentFrictionHessian(const Mesh<dim>& mesh,
                         MMDistCoord[cI][0], MMDistCoord[cI][1], TTTDX);
                     IPHessian[cI] -= (TTTDX * (coef * multipliers[cI] / (relDXSqNorm * relDXNorm))) * TTTDX.transpose();
 
-                    IglUtils::makePD(IPHessian[cI]);
+                    IglUtils::template makePD<double, 12>(IPHessian[cI]);
                 }
                 else {
                     double f1_div_relDXNorm;
@@ -2801,7 +2801,7 @@ void SelfCollisionHandler<dim>::augmentFrictionHessian(const Mesh<dim>& mesh,
                             MMDistCoord[cI][0], MMDistCoord[cI][1], TTTDX);
                         IPHessian[cI] += (TTTDX * (coef * multipliers[cI] * (f2 - f1_div_relDXNorm) / relDXSqNorm)) * TTTDX.transpose();
 
-                        IglUtils::makePD(IPHessian[cI]);
+                        IglUtils::template makePD<double, 12>(IPHessian[cI]);
                     }
                 }
 
@@ -2833,7 +2833,7 @@ void SelfCollisionHandler<dim>::augmentFrictionHessian(const Mesh<dim>& mesh,
                         liftRelDXTanToMesh_PP(relDX, MMTanBasis[cI], TTTDX);
                         HessianBlock -= (TTTDX * (coef * multipliers[cI] / (relDXSqNorm * relDXNorm))) * TTTDX.transpose();
 
-                        IglUtils::makePD(HessianBlock);
+                        IglUtils::template makePD<double, 6>(HessianBlock);
                     }
                     else {
                         double f1_div_relDXNorm;
@@ -2849,7 +2849,7 @@ void SelfCollisionHandler<dim>::augmentFrictionHessian(const Mesh<dim>& mesh,
                             liftRelDXTanToMesh_PP(relDX, MMTanBasis[cI], TTTDX);
                             HessianBlock += (TTTDX * (coef * multipliers[cI] * (f2 - f1_div_relDXNorm) / relDXSqNorm)) * TTTDX.transpose();
 
-                            IglUtils::makePD(HessianBlock);
+                            IglUtils::template makePD<double, 6>(HessianBlock);
                         }
                     }
                     IPHessian[cI].template block<6, 6>(0, 0) = HessianBlock;
@@ -2880,7 +2880,7 @@ void SelfCollisionHandler<dim>::augmentFrictionHessian(const Mesh<dim>& mesh,
                         liftRelDXTanToMesh_PE(relDX, MMTanBasis[cI], MMDistCoord[cI][0], TTTDX);
                         HessianBlock -= (TTTDX * (coef * multipliers[cI] / (relDXSqNorm * relDXNorm))) * TTTDX.transpose();
 
-                        IglUtils::makePD(HessianBlock);
+                        IglUtils::template makePD<double, 9>(HessianBlock);
                     }
                     else {
                         double f1_div_relDXNorm;
@@ -2896,7 +2896,7 @@ void SelfCollisionHandler<dim>::augmentFrictionHessian(const Mesh<dim>& mesh,
                             liftRelDXTanToMesh_PE(relDX, MMTanBasis[cI], MMDistCoord[cI][0], TTTDX);
                             HessianBlock += (TTTDX * (coef * multipliers[cI] * (f2 - f1_div_relDXNorm) / relDXSqNorm)) * TTTDX.transpose();
 
-                            IglUtils::makePD(HessianBlock);
+                            IglUtils::template makePD<double, 9>(HessianBlock);
                         }
                     }
                     IPHessian[cI].template block<9, 9>(0, 0) = HessianBlock;
@@ -2927,7 +2927,7 @@ void SelfCollisionHandler<dim>::augmentFrictionHessian(const Mesh<dim>& mesh,
                             MMDistCoord[cI][0], MMDistCoord[cI][1], TTTDX);
                         IPHessian[cI] -= (TTTDX * (coef * multipliers[cI] / (relDXSqNorm * relDXNorm))) * TTTDX.transpose();
 
-                        IglUtils::makePD(IPHessian[cI]);
+                        IglUtils::template makePD<double, 12>(IPHessian[cI]);
                     }
                     else {
                         double f1_div_relDXNorm;
@@ -2944,7 +2944,7 @@ void SelfCollisionHandler<dim>::augmentFrictionHessian(const Mesh<dim>& mesh,
                                 MMDistCoord[cI][0], MMDistCoord[cI][1], TTTDX);
                             IPHessian[cI] += (TTTDX * (coef * multipliers[cI] * (f2 - f1_div_relDXNorm) / relDXSqNorm)) * TTTDX.transpose();
 
-                            IglUtils::makePD(IPHessian[cI]);
+                            IglUtils::template makePD<double, 12>(IPHessian[cI]);
                         }
                     }
 
@@ -3166,7 +3166,7 @@ void SelfCollisionHandler<dim>::augmentParaEEHessian(const Mesh<dim>& mesh,
                 kappa_gradb_gradeT = ((coef * g_b) * grad_d) * e_g.transpose();
 
                 PEEHessian[cI] = kappa_gradb_gradeT + kappa_gradb_gradeT.transpose() + (coef * b) * e_H + ((coef * e * H_b) * grad_d) * grad_d.transpose() + (coef * e * g_b) * H_d;
-                IglUtils::makePD(PEEHessian[cI]);
+                IglUtils::template makePD<double, 4 * dim>(PEEHessian[cI]);
             }
 #ifdef USE_TBB
         );
