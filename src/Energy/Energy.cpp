@@ -4,6 +4,9 @@
 //
 //  Created by Minchen Li on 9/4/17.
 //
+#define RPC_NO_WINDOWS_H
+#define NOMINMAX
+#define WIN32_LEAN_AND_MEAN
 
 #include "Energy.hpp"
 #include "get_feasible_steps.hpp"
@@ -458,9 +461,9 @@ void Energy<dim>::compute_dP_div_dF(const AutoFlipSVD<Eigen::Matrix<double, dim,
     compute_d2E_div_dsigma2(sigma, u, lambda, d2E_div_dsigma2);
     if (projectSPD) {
 #if (DIM == 2)
-        IglUtils::makePD2d(d2E_div_dsigma2);
+        IglUtils::template makePD2d(d2E_div_dsigma2);
 #else
-        IglUtils::makePD(d2E_div_dsigma2); // TODO: use implicit QR to accelerate
+        IglUtils::template makePD<double, dim>(d2E_div_dsigma2); // TODO: use implicit QR to accelerate
 #endif
     }
 
@@ -486,7 +489,7 @@ void Energy<dim>::compute_dP_div_dF(const AutoFlipSVD<Eigen::Matrix<double, dim,
         B[cI](0, 0) = B[cI](1, 1) = leftCoef + rightCoef;
         B[cI](0, 1) = B[cI](1, 0) = leftCoef - rightCoef;
         if (projectSPD) {
-            IglUtils::makePD2d(B[cI]);
+            IglUtils::template makePD2d<double, 2>(B[cI]);
         }
     }
 
@@ -771,7 +774,7 @@ void Energy<dim>::unitTest_dE_div_dF(std::ostream& os) const
     if (needElemInvSafeGuard) {
         for (int testI = 0; testI < 6; testI++) {
             testF.emplace_back(Eigen::Matrix<double, dim, dim>::Random());
-            IglUtils::flipDet_SVD(testF.back());
+            IglUtils::template flipDet_SVD<double, dim>(testF.back());
             testF.back() += 1.0e-2 * Eigen::Matrix<double, dim, dim>::Identity();
         }
     }
@@ -834,7 +837,7 @@ void Energy<dim>::unitTest_dP_div_dF(std::ostream& os) const
     if (needElemInvSafeGuard) {
         for (int testI = 0; testI < 6; testI++) {
             testF.emplace_back(Eigen::Matrix<double, dim, dim>::Random());
-            IglUtils::flipDet_SVD(testF.back());
+            IglUtils::template flipDet_SVD<double, dim>(testF.back());
             testF.back() += 1.0e-2 * Eigen::Matrix<double, dim, dim>::Identity();
         }
     }
