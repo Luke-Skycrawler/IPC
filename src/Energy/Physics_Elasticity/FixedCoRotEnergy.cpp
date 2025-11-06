@@ -148,7 +148,7 @@ void FixedCoRotEnergy<dim>::compute_dE_div_dF(const Eigen::Matrix<double, dim, d
     Eigen::Matrix<double, dim, dim>& dE_div_dF) const
 {
     Eigen::Matrix<double, dim, dim> JFInvT;
-    IglUtils::computeCofactorMtr(F, JFInvT);
+    IglUtils::template computeCofactorMtr<dim>(F, JFInvT);
     dE_div_dF = (u * 2 * (F - svd.matrixU() * svd.matrixV().transpose()) + lambda * (svd.singularValues().prod() - 1) * JFInvT);
 }
 
