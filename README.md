@@ -290,3 +290,5 @@ to convert a GEO (format exported by Houdini) format mesh to a standard MSH mesh
 * `run-comparison-benchmark-hpc.sh`: run the comparison full sweep of the SQP benchmark
     * dispatches jobs by calling the `hpc-job.sh` script
 * `process_*_results.py`: process the benchmark results, generating a CSV of the table
+
+cmake -B build -DCMAKE_TOOLCHAIN_FILE=D:/vcpkg/scripts/buildsystems/vcpkg.cmake
