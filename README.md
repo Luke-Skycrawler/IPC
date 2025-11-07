@@ -291,4 +291,8 @@ to convert a GEO (format exported by Houdini) format mesh to a standard MSH mesh
     * dispatches jobs by calling the `hpc-job.sh` script
 * `process_*_results.py`: process the benchmark results, generating a CSV of the table
 
+
+change line 150 of NeoHookeanEnergy.cpp
+IglUtils::computeCofactorMtr<dim>(F, FInvT);
+   
 cmake -B build -DCMAKE_TOOLCHAIN_FILE=D:/vcpkg/scripts/buildsystems/vcpkg.cmake
