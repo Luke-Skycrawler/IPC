@@ -56,6 +56,8 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/rec
 # IPC Library
 ################################################################################
 
+add_subdirectory(ext/cnpy)
+
 # project source files
 file(GLOB SRCFILES
   "src/*.cpp"
@@ -231,6 +233,7 @@ endif()
 
 # Set version of SVD to use
 message(STATUS "Using scalar implmentation of SVD")
+target_include_directories(${PROJECT_NAME}_dev PUBLIC ext/cnpy)
 target_compile_definitions(${PROJECT_NAME}_dev PUBLIC -DUSE_SCALAR_IMPLEMENTATION)
 
 # Figure out SSE level support

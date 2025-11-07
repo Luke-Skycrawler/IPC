@@ -22,8 +22,15 @@ class EigenLibSolver : public LinSysSolver<vectorTypeI, vectorTypeS> {
 protected:
     Eigen::SparseMatrix<double> coefMtr;
     Eigen::SimplicialLDLT<Eigen::SparseMatrix<double>> simplicialLDLT;
+    Eigen::SimplicialLDLT<Eigen::MatrixXd> reducedLDLT;
 
 public:
+    Eigen::MatrixXd A_tilde, U; 
+    Eigen::VectorXd b_tilde;
+    int n_blocks; 
+
+    void solve_reduced(Eigen::VectorXd& rhs, Eigen::VectorXd &result);
+
     LinSysSolverType type() const override { return LinSysSolverType::EIGEN; }
 
     void set_pattern(const std::vector<std::set<int>>& vNeighbor, const std::set<int>& fixedVert) override;

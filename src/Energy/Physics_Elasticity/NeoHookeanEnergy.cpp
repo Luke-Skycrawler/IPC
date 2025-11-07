@@ -147,7 +147,7 @@ void NeoHookeanEnergy<dim>::compute_dE_div_dF(const Eigen::Matrix<double, dim, d
 
     const double J = svd.singularValues().prod();
     Eigen::Matrix<double, dim, dim> FInvT;
-    IglUtils::computeCofactorMtr(F, FInvT);
+    IglUtils::computeCofactorMtr<dim>(F, FInvT);
     FInvT /= J;
     dE_div_dF = u * (F - FInvT) + lambda * std::log(J) * FInvT;
 }

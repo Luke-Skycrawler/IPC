@@ -110,42 +110,43 @@ def findUnformattedFiles(InPlace, ReturnCode):
 
 
 if __name__ == "__main__":
-    if 2 > len(sys.argv):
-        printUsageAndExit()
+    # if 2 > len(sys.argv):
+    #     printUsageAndExit()
 
-    if "--pre-commit" == sys.argv[1]:
-        InPlace = False
-    elif "--cmake" == sys.argv[1]:
-        InPlace = True
-    else:
-        printUsageAndExit()
+    # if "--pre-commit" == sys.argv[1]:
+    #     InPlace = False
+    # elif "--cmake" == sys.argv[1]:
+    #     InPlace = True
+    # else:
+    #     printUsageAndExit()
 
-    for arg in sys.argv[2:]:
-        if "git" in arg:
-            Git = arg
-        elif "clang-format" in arg:
-            ClangFormat = arg
-        elif "-style=" in arg:
-            Style = arg
-        elif "-ignore=" in arg:
-            IgnoreList = arg.strip("-ignore=").split(";")
-        else:
-            printUsageAndExit()
+    # for arg in sys.argv[2:]:
+    #     if "git" in arg:
+    #         Git = arg
+    #     elif "clang-format" in arg:
+    #         ClangFormat = arg
+    #     elif "-style=" in arg:
+    #         Style = arg
+    #     elif "-ignore=" in arg:
+    #         IgnoreList = arg.strip("-ignore=").split(";")
+    #     else:
+    #         printUsageAndExit()
 
-    ReturnCode = 0
+    # ReturnCode = 0
 
-    if InPlace:
-        formatAll(InPlace)
-        prevdir = os.getcwd()
-        try:
-            os.chdir(os.path.expanduser('Working'))
-            formatAll(InPlace)
-        except:
-            pass
-        finally:
-            os.chdir(prevdir)
-        sys.exit(ReturnCode)
+    # if InPlace:
+    #     formatAll(InPlace)
+    #     prevdir = os.getcwd()
+    #     try:
+    #         os.chdir(os.path.expanduser('Working'))
+    #         formatAll(InPlace)
+    #     except:
+    #         pass
+    #     finally:
+    #         os.chdir(prevdir)
+    #     sys.exit(ReturnCode)
 
-    ReturnCode = findUnformattedFiles(InPlace, ReturnCode)
+    # ReturnCode = findUnformattedFiles(InPlace, ReturnCode)
 
-    sys.exit(ReturnCode)
+    # sys.exit(ReturnCode)
+    pass

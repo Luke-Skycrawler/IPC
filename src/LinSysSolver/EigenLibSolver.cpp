@@ -123,4 +123,15 @@ void EigenLibSolver<vectorTypeI, vectorTypeS>::setUnit_col(int colI, const std::
 
 template class EigenLibSolver<Eigen::VectorXi, Eigen::VectorXd>;
 
+template <typename vectorTypeI, typename vectorTypeS>
+void EigenLibSolver<vectorTypeI, vectorTypeS>::solve_reduced(Eigen::VectorXd& rhs, Eigen::VectorXd &result){
+    // A_tilde = U^T * A * U
+    A_tilde = U.transpose() * coefMtr * U; 
+    b_tilde = U.transpose() * rhs;
+    
+    reducedLDLT.analyzePattern(A_tilde);
+    reducedLDLT.factorize(A_tilde);
+    result = U * reducedLDLT.solve(b_tilde);
+}
+
 } // namespace IPC
